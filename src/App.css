@@ -73,25 +73,6 @@ header h1 { font-size: 20px; font-weight: 600; }
 
 .home-links { display: flex; justify-content: center; gap: 16px; }
 
-/* -- Move picker -- */
-.move-picker {
-  display: flex; gap: 12px; justify-content: center; margin: 24px 0;
-}
-.move-btn {
-  width: 100px; height: 100px; border-radius: 16px;
-  background: var(--surface); border: 2px solid var(--border);
-  cursor: pointer; font-size: 48px;
-  display: flex; align-items: center; justify-content: center;
-  transition: all 0.15s;
-}
-.move-btn:hover { border-color: var(--accent); transform: scale(1.05); }
-.move-btn.selected { border-color: var(--accent); background: rgba(99, 102, 241, 0.15); }
-.move-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-.move-label {
-  font-size: 12px; color: var(--text2); text-align: center; margin-top: 4px;
-}
-
 /* -- Game result -- */
 .game-page { padding: 16px; }
 .game-page h2 { font-size: 18px; margin-bottom: 16px; text-align: center; }
@@ -100,71 +81,7 @@ header h1 { font-size: 20px; font-weight: 600; }
   text-align: center; padding: 20px; margin: 16px 0;
   background: var(--surface); border-radius: var(--radius);
 }
-.round-result-moves {
-  display: flex; justify-content: center; align-items: center; gap: 24px;
-  font-size: 56px; margin-bottom: 12px;
-}
-.round-result-vs { font-size: 18px; color: var(--text2); font-weight: 600; }
 .round-result-text { font-size: 18px; font-weight: 700; }
-.round-result-text.win { color: var(--success); }
-.round-result-text.loss { color: var(--danger); }
-.round-result-text.draw { color: var(--warning); }
-
-.score-display {
-  display: flex; justify-content: center; gap: 24px;
-  margin: 16px 0; font-size: 14px; color: var(--text2);
-}
-.score-display span { font-weight: 600; color: var(--text); }
-
-/* -- Multiplayer lobby -- */
-.lobby { padding: 16px; }
-.lobby h2 { font-size: 18px; margin-bottom: 16px; text-align: center; }
-
-.lobby-options {
-  display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;
-}
-
-.room-code-display {
-  text-align: center; padding: 24px;
-  background: var(--surface); border-radius: var(--radius);
-  margin: 16px 0;
-}
-.room-code-display .code {
-  font-size: 36px; font-weight: 700; letter-spacing: 6px;
-  font-family: monospace; color: var(--accent);
-}
-.room-code-display .label {
-  font-size: 13px; color: var(--text2); margin-top: 8px;
-}
-
-.room-input {
-  display: flex; gap: 8px; margin: 16px 0;
-}
-.room-input input {
-  flex: 1; background: var(--surface); color: var(--text);
-  border: 1px solid var(--border); border-radius: 8px;
-  padding: 10px 12px; font-size: 16px; font-family: monospace;
-  letter-spacing: 4px; text-transform: uppercase; text-align: center;
-  outline: none;
-}
-.room-input input:focus { border-color: var(--accent); }
-
-/* -- Commit-reveal multiplayer -- */
-.mp-game { padding: 16px; }
-.mp-game h2 { font-size: 18px; margin-bottom: 4px; text-align: center; }
-
-.phase-label {
-  text-align: center; font-size: 13px; color: var(--text2); margin-bottom: 16px;
-}
-
-.waiting-opponent {
-  text-align: center; padding: 32px; color: var(--text2); font-size: 14px;
-}
-
-.timer {
-  text-align: center; font-size: 24px; font-weight: 700;
-  color: var(--warning); margin: 8px 0;
-}
 
 /* -- Leaderboard -- */
 .leaderboard { padding: 16px; }
@@ -203,21 +120,6 @@ header h1 { font-size: 20px; font-weight: 600; }
   display: flex; justify-content: space-between; align-items: center;
   margin-bottom: 8px;
 }
-.history-card-mode {
-  font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
-  color: var(--text2); font-weight: 600;
-}
-.history-card-result { font-size: 13px; font-weight: 700; }
-.history-card-result.win { color: var(--success); }
-.history-card-result.loss { color: var(--danger); }
-.history-card-result.draw { color: var(--warning); }
-.history-card-rounds {
-  display: flex; gap: 6px; flex-wrap: wrap;
-}
-.round-badge {
-  font-size: 20px; background: var(--surface2);
-  padding: 4px 8px; border-radius: 6px;
-}
 .history-card-footer {
   display: flex; justify-content: space-between; align-items: center;
   margin-top: 8px; font-size: 12px; color: var(--text2);
@@ -249,8 +151,6 @@ header h1 { font-size: 20px; font-weight: 600; }
   display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 600;
 }
 .profile-stat-win { color: var(--success); }
-.profile-stat-loss { color: var(--danger); }
-.profile-stat-draw { color: var(--warning); }
 .profile-stat-rate { color: var(--text2); }
 .profile-expand { color: var(--text2); font-size: 10px; margin-left: 4px; }
 .profile-games {
@@ -262,11 +162,6 @@ header h1 { font-size: 20px; font-weight: 600; }
 }
 .profile-game-row:hover { background: var(--surface2); }
 .profile-game-mode { color: var(--text2); min-width: 80px; font-size: 12px; }
-.profile-game-rounds { flex: 1; font-size: 16px; display: flex; gap: 2px; }
-.profile-game-result { font-weight: 700; min-width: 16px; text-align: center; }
-.profile-game-result.win { color: var(--success); }
-.profile-game-result.loss { color: var(--danger); }
-.profile-game-result.draw { color: var(--warning); }
 .profile-game-pts { font-size: 12px; color: var(--text2); min-width: 28px; text-align: right; }
 .profile-empty {
   padding: 12px 16px; font-size: 13px; color: var(--text2); text-align: center;
@@ -285,8 +180,37 @@ header h1 { font-size: 20px; font-weight: 600; }
   display: flex; justify-content: center; padding: 24px;
   color: var(--text2); font-size: 13px;
 }
-.badge {
-  display: inline-flex; align-items: center; gap: 4px;
-  background: var(--surface2); padding: 3px 8px; border-radius: 6px;
-  font-size: 12px;
+/* -- Snake Game -- */
+.snake-canvas {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: block;
+  margin: 16px auto;
 }
+
+.snake-score {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+/* -- D-pad mobile controls -- */
+.dpad {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; margin: 8px auto; width: fit-content;
+}
+.dpad-middle {
+  display: flex; align-items: center; gap: 4px;
+}
+.dpad-center { width: 52px; height: 52px; }
+.dpad-btn {
+  width: 52px; height: 52px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); font-size: 22px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.1s; -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.dpad-btn:active { background: var(--surface2); border-color: var(--accent); }

@@ -19,15 +19,13 @@ import { blake2b } from "@noble/hashes/blake2.js";
 import { CID } from "multiformats/cid";
 import * as raw from "multiformats/codecs/raw";
 import type { MultihashDigest } from "multiformats/hashes/interface";
-import type { Move, RoundResult } from "./types.ts";
-
 // ---------------------------------------------------------------------------
 // Permissions (RFC-0002)
 // ---------------------------------------------------------------------------
 
 const _grantedPermissions = new Set<string>();
 
-async function ensurePermission(tag: "ChainSubmit" | "PreimageSubmit" | "StatementSubmit") {
+async function ensurePermission(tag: "ChainSubmit" | "PreimageSubmit") {
     if (_grantedPermissions.has(tag)) return;
     try {
         const result = await requestPermission({ tag, value: undefined });
@@ -53,10 +51,9 @@ async function ensurePermission(tag: "ChainSubmit" | "PreimageSubmit" | "Stateme
  * same product account whether the app runs on localhost, `<name>.dot` in
  * Polkadot Desktop, or `<name>.dot.li` in a browser. (Reading the host would
  * give `<name>.dot.li` on the gateway and break account resolution there.)
- * It also feeds the Statement Store identity in multiplayer, so keep it
- * consistent. When deploying your own mod, change it to `"<your-name>.dot"`.
+ * When deploying your own mod, change it to `"<your-name>.dot"`.
  */
-const PRODUCT_ID = "rps-game.dot";
+const PRODUCT_ID = "snake-game.dot";
 const DERIVATION_INDEX = 0;
 
 export function getAppAccountId(): [string, number] {
@@ -72,7 +69,7 @@ export function getAppAccountId(): [string, number] {
  * extensions. It also requests the host's `ChainSubmit` permission on connect.
  */
 export const signerManager = new SignerManager({
-    dappName: "rps-game",
+    dappName: "snake-game",
     createProvider: (type) =>
         type === "host"
             ? new HostProvider({
@@ -352,7 +349,7 @@ async function ensureContractsReady(): Promise<void> {
         }
 
         // Map the product account BEFORE live registry resolution. `fromLiveClient`
-        // immediately calls `registry.getAddress("@your-username/leaderboard")` as a view, and
+        // immediately calls `registry.getAddress("@devcultden/leaderboard")` as a view, and
         // pallet-revive dry-run-fails that call with `Revive::AccountUnmapped` when the
         // query origin isn't mapped — surfacing as ContractLiveAddressResolutionError.
         // Build a plain runtime (no registry query) to perform the mapping first.
@@ -368,10 +365,10 @@ async function ensureContractsReady(): Promise<void> {
                 defaultOrigin: _state.account.address as never,
                 defaultSigner: _state.account.signer,
                 registryOrigin: _state.account.address as never,
-                libraries: ["@your-username/leaderboard"],
+                libraries: ["@devcultden/leaderboard"],
             },
         );
-        _contract = wrapContract(_contractManager.getContract("@your-username/leaderboard"));
+        _contract = wrapContract(_contractManager.getContract("@devcultden/leaderboard"));
         console.log("[CDM] Contract manager ready (live registry resolution)");
     })();
     return _contractInitPromise;
@@ -541,32 +538,3 @@ export async function withTimeout<T>(promise: Promise<T>, ms: number, label: str
     ]);
 }
 
-export function determineWinner(player: Move, opponent: Move): RoundResult {
-    if (player === opponent) return "draw";
-    if (
-        (player === "rock" && opponent === "scissors") ||
-        (player === "paper" && opponent === "rock") ||
-        (player === "scissors" && opponent === "paper")
-    ) {
-        return "win";
-    }
-    return "loss";
-}
-
-export function pointsForResult(result: RoundResult): number {
-    if (result === "win") return 2;
-    if (result === "loss") return -1;
-    return 0;
-}
-
-const MOVES: Move[] = ["rock", "paper", "scissors"];
-export function randomMove(): Move {
-    return MOVES[Math.floor(Math.random() * 3)];
-}
-
-export function generateRoomCode(): string {
-    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let code = "";
-    for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
-    return code;
-}

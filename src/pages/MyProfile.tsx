@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
 import type { AppAccount } from "../utils.ts";
 import { getContract, short, IPFS_GATEWAY, asBytes20 } from "../utils.ts";
-import type { PlayerData, Move } from "../types.ts";
-
-const MOVE_EMOJI: Record<Move, string> = { rock: "✊", paper: "✋", scissors: "✂️" };
+import type { PlayerData } from "../types.ts";
 
 export default function MyProfile({ account }: {
     account: AppAccount;
@@ -27,12 +25,12 @@ export default function MyProfile({ account }: {
 
                 const cidRes = await lb.getPlayerCid.query(asBytes20(account));
                 if (!cidRes.success || !cidRes.value || cancelled) {
-                    const ptsRes = await lb.getPlayerPoints.query(asBytes20(account));
                     if (!cancelled) {
                         setData({
                             player: account.h160Address,
-                            totalGames: 0, wins: 0, losses: 0, draws: 0,
-                            points: ptsRes.success ? Number(ptsRes.value) : 0,
+                            totalGames: 0,
+                            highScore: 0,
+                            totalScore: 0,
                             games: [],
                         });
                     }
@@ -68,22 +66,18 @@ export default function MyProfile({ account }: {
         );
     }
 
-    const winRate = data.totalGames > 0 ? Math.round((data.wins / data.totalGames) * 100) : 0;
-
     return (
         <div className="profile-card">
             <div className="profile-header" onClick={() => setExpanded(!expanded)} style={{ cursor: "pointer" }}>
                 <div>
                     <div className="profile-address">{short(account.h160Address)}</div>
                     <div className="profile-points">
-                        {data.points > 0 ? `+${data.points}` : data.points} pts
+                        {data.totalGames} games
                     </div>
                 </div>
                 <div className="profile-stats-mini">
-                    <span className="profile-stat-win">{data.wins}W</span>
-                    <span className="profile-stat-loss">{data.losses}L</span>
-                    <span className="profile-stat-draw">{data.draws}D</span>
-                    <span className="profile-stat-rate">{winRate}%</span>
+                    <span className="profile-stat-win">HS: {data.highScore}</span>
+                    <span className="profile-stat-rate">TS: {data.totalScore}</span>
                     <span className="profile-expand">{expanded ? "▲" : "▼"}</span>
                 </div>
             </div>
@@ -92,19 +86,12 @@ export default function MyProfile({ account }: {
                 <div className="profile-games">
                     {data.games.slice().reverse().slice(0, 10).map(game => (
                         <div key={game.id} className="profile-game-row">
-                            <span className="profile-game-mode">{game.mode === "solo" ? "vs CPU" : "vs " + short(game.opponent)}</span>
-                            <span className="profile-game-rounds">
-                                {game.rounds.map((r, i) => (
-                                    <span key={i} title={`${r.playerMove} vs ${r.opponentMove}`}>
-                                        {MOVE_EMOJI[r.playerMove]}
-                                    </span>
-                                ))}
-                            </span>
-                            <span className={`profile-game-result ${game.result}`}>
-                                {game.result === "win" ? "W" : game.result === "loss" ? "L" : "D"}
-                            </span>
+                            <span className="profile-game-mode">Game {game.id}</span>
                             <span className="profile-game-pts">
-                                {game.pointsChange > 0 ? `+${game.pointsChange}` : game.pointsChange}
+                                Score: {game.score}
+                            </span>
+                            <span style={{ fontSize: 12, color: "var(--text2)" }}>
+                                {(game.durationMs / 1000).toFixed(1)}s
                             </span>
                         </div>
                     ))}

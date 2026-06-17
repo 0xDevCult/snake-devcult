@@ -30,4 +30,4 @@ with the why) · `project` (this app's goals, decisions, constraints) ·
 
 <!-- one line per memory: - [Title](slug.md) — short hook -->
 
-- _(none yet — add entries here as you record decisions)_
+- [Snake mod](snake-mod.md) — RPS→Snake concept, dropped multiplayer, renamed PRODUCT_ID/package to snake-game

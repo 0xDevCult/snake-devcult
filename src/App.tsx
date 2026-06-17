@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAccountState, connectAccount, signIn, short, initContracts } from "./utils.ts";
 import Home from "./pages/Home.tsx";
-import SoloGame from "./pages/SoloGame.tsx";
-import MultiplayerLobby from "./pages/MultiplayerLobby.tsx";
-import MultiplayerGame from "./pages/MultiplayerGame.tsx";
+import SnakeGame from "./pages/SnakeGame.tsx";
 import Leaderboard from "./pages/Leaderboard.tsx";
 import PlayerHistory from "./pages/PlayerHistory.tsx";
 
@@ -18,9 +16,7 @@ try {
 
 type View =
     | { page: "home" }
-    | { page: "solo" }
-    | { page: "lobby" }
-    | { page: "multiplayer"; roomCode: string; isCreator: boolean }
+    | { page: "play" }
     | { page: "leaderboard" }
     | { page: "history"; playerAddress: string };
 
@@ -39,7 +35,7 @@ export default function App() {
     if (status === "signed-out") {
         return (
             <div className="empty">
-                <div>Sign in to dotli to play Rock Paper Scissors.</div>
+                <div>Sign in to dotli to play Snake.</div>
                 <button className="btn btn-primary" onClick={() => signIn()} style={{ marginTop: 12 }}>
                     Sign in
                 </button>
@@ -63,7 +59,7 @@ export default function App() {
     return (
         <>
             <header>
-                <h1 onClick={goHome} style={{ cursor: "pointer" }}>RPS</h1>
+                <h1 onClick={goHome} style={{ cursor: "pointer" }}>Snake</h1>
                 <span className="account-select" title={account.address}>
                     {account.name ?? short(account.address)}
                 </span>
@@ -78,30 +74,12 @@ export default function App() {
             {view.page === "home" && (
                 <Home
                     account={account}
-                    onSolo={() => setView({ page: "solo" })}
-                    onMultiplayer={() => setView({ page: "lobby" })}
+                    onPlay={() => setView({ page: "play" })}
                     onLeaderboard={() => setView({ page: "leaderboard" })}
                 />
             )}
 
-            {view.page === "solo" && <SoloGame account={account} onDone={goHome} />}
-
-            {view.page === "lobby" && (
-                <MultiplayerLobby
-                    account={account}
-                    onGameStart={(roomCode, isCreator) => setView({ page: "multiplayer", roomCode, isCreator })}
-                    onBack={goHome}
-                />
-            )}
-
-            {view.page === "multiplayer" && (
-                <MultiplayerGame
-                    account={account}
-                    roomCode={view.roomCode}
-                    isCreator={view.isCreator}
-                    onDone={goHome}
-                />
-            )}
+            {view.page === "play" && <SnakeGame account={account} onDone={goHome} />}
 
             {view.page === "leaderboard" && (
                 <Leaderboard

@@ -1,10 +1,9 @@
 import type { AppAccount } from "../utils.ts";
 import MyProfile from "./MyProfile.tsx";
 
-export default function Home({ account, onSolo, onMultiplayer, onLeaderboard }: {
+export default function Home({ account, onPlay, onLeaderboard }: {
     account: AppAccount | null;
-    onSolo: () => void;
-    onMultiplayer: () => void;
+    onPlay: () => void;
     onLeaderboard: () => void;
 }) {
     return (
@@ -12,17 +11,13 @@ export default function Home({ account, onSolo, onMultiplayer, onLeaderboard }: 
             {account && <MyProfile account={account} />}
 
             <div className="home">
-                <div className="home-title">Rock Paper Scissors</div>
-                <div className="home-subtitle">Decentralized on Polkadot</div>
+                <div className="home-title">Snake</div>
+                <div className="home-subtitle">Eat, grow, climb the leaderboard — on Polkadot</div>
 
                 <div className="home-modes">
-                    <div className="mode-card" onClick={onSolo}>
-                        <div className="mode-card-title">Solo</div>
-                        <div className="mode-card-desc">Play against the computer</div>
-                    </div>
-                    <div className="mode-card" onClick={onMultiplayer}>
-                        <div className="mode-card-title">Multiplayer</div>
-                        <div className="mode-card-desc">Play against another player via Statement Store</div>
+                    <div className="mode-card" onClick={onPlay}>
+                        <div className="mode-card-title">Play</div>
+                        <div className="mode-card-desc">Steer with arrow keys, eat food, don't hit the walls or yourself.</div>
                     </div>
                 </div>
 

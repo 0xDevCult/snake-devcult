@@ -1,31 +1,23 @@
-export type Move = "rock" | "paper" | "scissors";
-
-export type RoundResult = "win" | "loss" | "draw";
-
-export interface Round {
-    playerMove: Move;
-    opponentMove: Move;
-    result: RoundResult;
+export interface Position {
+    x: number;
+    y: number;
 }
+
+export type Direction = "up" | "down" | "left" | "right";
 
 export interface GameData {
     id: number;
-    mode: "solo" | "multiplayer";
-    opponent: string; // "computer" or player address
-    roomCode?: string;
-    rounds: Round[];
-    result: RoundResult;
-    pointsChange: number;
+    score: number;
+    length: number;
+    durationMs: number;
     timestamp: number;
 }
 
 export interface PlayerData {
     player: string; // h160 address
     totalGames: number;
-    wins: number;
-    losses: number;
-    draws: number;
-    points: number;
+    highScore: number;
+    totalScore: number;
     games: GameData[];
 }
 

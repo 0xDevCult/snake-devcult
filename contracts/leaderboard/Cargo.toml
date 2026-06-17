@@ -2,7 +2,7 @@
 name = "leaderboard"
 version.workspace = true
 edition.workspace = true
-description = "Leaderboard contract for Rock-Paper-Scissors — tracks player scores and game history CIDs"
+description = "Leaderboard contract — tracks player scores and game history CIDs"
 authors.workspace = true
 homepage.workspace = true
 license.workspace = true
@@ -18,9 +18,7 @@ path = "lib.rs"
 abi-gen = ["pvm-contract-sdk/abi-gen"]
 
 [package.metadata.cdm]
-# Placeholder — replace `your-username` with your own CDM handle before deploying.
-# Resolve it from the playground CLI (see CLAUDE.md → Smart contracts).
-package = "@your-username/leaderboard"
+package = "@devcultden/leaderboard"
 
 [dependencies]
 pvm-contract-sdk = { workspace = true }

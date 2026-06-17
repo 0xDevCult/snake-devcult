@@ -1,9 +1,9 @@
 {
   "dependencies": {
-    "@your-username/leaderboard": "latest"
+    "@devcultden/leaderboard": "latest"
   },
   "contracts": {
-    "@your-username/leaderboard": {
+    "@devcultden/leaderboard": {
       "version": 0,
       "address": "[input your address from polkadot app]",
       "abi": [

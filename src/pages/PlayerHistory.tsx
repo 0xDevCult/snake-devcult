@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
 import { getContract, short, IPFS_GATEWAY, asBytes20 } from "../utils.ts";
-import type { PlayerData, Move } from "../types.ts";
-
-const MOVE_EMOJI: Record<Move, string> = { rock: "✊", paper: "✋", scissors: "✂️" };
+import type { PlayerData } from "../types.ts";
 
 export default function PlayerHistory({ playerAddress, onBack }: {
     playerAddress: string;
@@ -40,10 +38,6 @@ export default function PlayerHistory({ playerAddress, onBack }: {
     if (loading) return <div className="spinner">Loading history...</div>;
     if (!data) return <div className="empty">No game history found for this player.</div>;
 
-    const winRate = data.totalGames > 0
-        ? Math.round((data.wins / data.totalGames) * 100)
-        : 0;
-
     return (
         <div className="history">
             <button className="back-btn" onClick={onBack} style={{ padding: "0 0 12px 0" }}>
@@ -58,48 +52,28 @@ export default function PlayerHistory({ playerAddress, onBack }: {
                     <div className="stat-label">Games</div>
                 </div>
                 <div className="stat-card">
-                    <div className="stat-value" style={{ color: "var(--success)" }}>{data.wins}</div>
-                    <div className="stat-label">Wins</div>
+                    <div className="stat-value" style={{ color: "var(--success)" }}>{data.highScore}</div>
+                    <div className="stat-label">High Score</div>
                 </div>
                 <div className="stat-card">
-                    <div className="stat-value" style={{ color: "var(--danger)" }}>{data.losses}</div>
-                    <div className="stat-label">Losses</div>
-                </div>
-                <div className="stat-card">
-                    <div className="stat-value" style={{ color: "var(--warning)" }}>{data.draws}</div>
-                    <div className="stat-label">Draws</div>
-                </div>
-                <div className="stat-card">
-                    <div className="stat-value">{winRate}%</div>
-                    <div className="stat-label">Win Rate</div>
+                    <div className="stat-value">{data.totalScore}</div>
+                    <div className="stat-label">Total Score</div>
                 </div>
             </div>
 
             {data.games.slice().reverse().map(game => (
                 <div key={game.id} className="history-card">
                     <div className="history-card-header">
-                        <div>
-                            <span className="history-card-mode">{game.mode}</span>
-                            {game.mode === "multiplayer" && game.opponent !== "computer" && (
-                                <span style={{ fontSize: 11, color: "var(--text2)", marginLeft: 8 }}>
-                                    vs {short(game.opponent)}
-                                </span>
-                            )}
+                        <div className="history-card-score" style={{ fontSize: 16, fontWeight: 700 }}>
+                            Score: {game.score}
                         </div>
-                        <div className={`history-card-result ${game.result}`}>
-                            {game.result.toUpperCase()} ({game.pointsChange > 0 ? `+${game.pointsChange}` : game.pointsChange})
+                        <div style={{ fontSize: 12, color: "var(--text2)" }}>
+                            Length: {game.length}
                         </div>
-                    </div>
-                    <div className="history-card-rounds">
-                        {game.rounds.map((r, i) => (
-                            <span key={i} className="round-badge" title={`${r.playerMove} vs ${r.opponentMove}: ${r.result}`}>
-                                {MOVE_EMOJI[r.playerMove]} vs {MOVE_EMOJI[r.opponentMove]}
-                            </span>
-                        ))}
                     </div>
                     <div className="history-card-footer">
                         <span>{new Date(game.timestamp * 1000).toLocaleDateString()}</span>
-                        {game.roomCode && <span className="badge">Room: {game.roomCode}</span>}
+                        <span>{(game.durationMs / 1000).toFixed(1)}s</span>
                     </div>
                 </div>
             ))}

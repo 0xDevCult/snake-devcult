@@ -1,5 +1,5 @@
 {
-  "name": "rps-game",
+  "name": "snake-game",
   "version": "0.1.0",
   "private": true,
   "license": "GPL-3.0-or-later",
@@ -21,7 +21,6 @@
     "@parity/product-sdk-contracts": "^0.7.0",
     "@parity/product-sdk-descriptors": "^0.5.2",
     "@parity/product-sdk-signer": "^0.6.0",
-    "@parity/product-sdk-statement-store": "^0.4.1",
     "@parity/product-sdk-tx": "^0.2.7",
     "multiformats": "^13.4.2",
     "polkadot-api": "^2.1.3",
